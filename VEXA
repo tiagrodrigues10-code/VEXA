@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VEXA Search</title>
+  <style>
+    body { font-family: Arial; text-align: center; margin-top: 100px; }
+    input { width: 50%; padding: 10px; font-size: 1.2em; }
+    button { padding: 10px 20px; }
+  </style>
+</head>
+<body>
+  <h1>🔍 VEXA Search</h1>
+  <input id="query" placeholder="Pesquisa qualquer coisa..." />
+  <button onclick="search()">Pesquisar</button>
+  <div id="results"></div>
+
+  <script>
+    async function search() {
+      const query = document.getElementById('query').value;
+      const res = await fetch(`/api/search?q=${encodeURIComponent(query)}`);
+      const results = await res.json();
+      document.getElementById('results').innerHTML = results.map(
+        r => `<p><strong>${r.title}</strong><br>${r.snippet}</p>`
+      ).join('');
+    }
+  </script>
+</body>
+</html>
